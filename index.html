@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="Logo.jpg">
+
+<title>Welcome to Griya Loka</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#0f172a;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Tombol Utama */
+.btn-explore{
+    padding:14px 30px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#3d2c1e,#f4e7c5);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-explore:hover{
+    transform:scale(1.05);
+}
+
+/* Background Blur */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(5px);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index: 9999;
+}
+
+/* Box Popup */
+.popup-box{
+    width:320px;
+    background:#1e293b;
+    color:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 40px rgba(0,0,0,0.5);
+    animation:muncul 0.3s ease;
+}
+
+.popup-box h2{
+    margin-top:0;
+    color:#f4e7c5;
+}
+
+.popup-box p{
+    color:#e2e8f0; /* Diubah ke abu terang agar teks terbaca di background gelap */
+    margin-bottom: 25px;
+}
+
+/* Tombol masuk di dalam popup */
+.btn-masuk {
+    display: inline-block;
+    padding:12px 25px;
+    border:none;
+    border-radius:12px;
+    background:#f4e7c5;
+    color:#3d2c1e; /* Warna teks gelap supaya kontras */
+    text-decoration: none;
+    font-weight:bold;
+    transition: 0.3s;
+}
+
+.btn-masuk:hover {
+    transform: scale(1.05);
+    background: #e6d8b3;
+}
+
+/* Animasi */
+@keyframes muncul{
+    from{
+        transform:scale(0.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+</style>
+</head>
+<body>
+
+<button class="btn-explore" onclick="bukaPopup()">
+    Jelajahi Sekarang
+</button>
+
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h2>WELCOME TO GRIYA LOKA</h2>
+        <p>Menjelajahi Keindahan & Warisan Nusantara</p>
+
+        <a href="home.html" class="btn-masuk">Masuk & Jelajahi</a>
+    </div>
+</div>
+
+<script>
+function bukaPopup(){
+    document.getElementById("popup").style.display="flex";
+}
+
+function tutupPopup(){
+    document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
